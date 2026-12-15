@@ -4,7 +4,7 @@ Pascals Mod: Wer das Material hat, soll **überall an sinnvollen Orten** ein Lag
 
 ## Status
 
-**Version 1 läuft (P, 2026-10-24):** Schnellmenü → pulsierende Geistergrün/Rot-Vorschau des Feuerkreises → nochmal drücken setzt das Lager. Geprüft: grün, rot, Hang, Stadt. Ungetestet: Gegner (`QS_CheckDanger`-Rückgabe), Wasser, neue Stapel per Hook. Danach Nexus-Release.
+**Version 1 läuft (P, 2026-10-24):** Schnellmenü → pulsierende Geistergrün/Rot-Vorschau des Feuerkreises → nochmal drücken setzt das Lager. Geprüft: grün, rot, Hang, Stadt. Ungetestet: Gegner (`QS_CheckDanger`-Rückgabe), Wasser, neue Stapel per Hook. Veröffentlicht: v1.0.0 (Nexus-Mod 60), Tag v1.0.1.
 Ablauf wie üblich: `superpowers:brainstorming` → Design → Plan → Bau. Nichts bauen, bevor Pascal das Design freigegeben hat (ausgenommen Wegwerf-Spikes, die er will).
 
 Legende: **(P)** = Pascal hat es so gesagt · **(C)** = Claudes Vorschlag oder Befund, noch nicht bestätigt
@@ -42,8 +42,8 @@ Umsetzung: ein UE4SS-Lua-Mod (`CampEverywhere`), Stadt-Erkennung = Claudes Sache
 ## Spiel & Umgebung
 
 - Unreal Engine 4.27 (Pak V11), Steam-AppID 2893820, installiert auf der Deck-SD: `/run/media/mmcblk0p1/steamapps/common/ofAshAndSteel/`. Prefix `/run/media/mmcblk0p1/steamapps-new/compatdata/2893820/`, Spielstände unter `…/pfx/drive_c/users/steamuser/AppData/Local/ofAshAndSteelGame/Saved/SaveGames/`.
-- Startoptionen heute: `-dx11 -nothreadtimeout`, Proton 11.0. UE4SS braucht zusätzlich `WINEDLLOVERRIDES="dwmapi=n,b" … %command%`.
-- Installierte Mods: nur **RoadSigns** (`Content/Paks/ofAshAndSteelGame-WindowsNoEditor_94_P.pak`). Er ersetzt per `_P`-Pak drei Assets (`Components/WoodSign/GS_WoodSign`, `GS_WoodSignWidget`, `Font/I_SecondFont`). Kein UE4SS installiert.
+- Startoptionen heute: `-dx11 -nothreadtimeout`, Proton 11.0. Den DLL-Override für UE4SS setzt `user.reg` (siehe Machbarkeitstest), nicht die Startoptionen.
+- Installierte Mods: UE4SS mit den eigenen Mods (siehe Machbarkeitstest) und **RoadSigns** (`Content/Paks/ofAshAndSteelGame-WindowsNoEditor_94_P.pak`). RoadSigns ersetzt per `_P`-Pak drei Assets (`Components/WoodSign/GS_WoodSign`, `GS_WoodSignWidget`, `Font/I_SecondFont`).
 - Spieldetails fürs Deck stehen in `~/Code/steamdeck/games/ash-and-steel.md`.
 
 ## Repo & Ablauf
@@ -79,7 +79,7 @@ Umsetzung: ein UE4SS-Lua-Mod (`CampEverywhere`), Stadt-Erkennung = Claudes Sache
 - **Asset-Recherche über `rekit`** (Plugin `game-re@pascal-mods`, Skill `game-re-unreal`, Konfiguration `../rekit.toml`): Assets finden, Blueprints und Funktionen lesen, „wer ruft/liest/schreibt X“, AnimNotifies, Defaults und Texte, jeweils in einem Aufruf und gecacht unter `../research/rekit-cache/`. Erst `rekit doctor`. Nicht mehr per Hand in `paklist.txt` greppen oder `gen-cfg` einzeln laufen lassen.
 - **Laufzeitwerte über die Brücke statt Testtasten:** `rekit ue bridge …` (UE4SS-Mod RekitBridge, nur Entwicklung) liest und setzt Werte im laufenden Spiel und protokolliert Traces, während Pascal spielt. Installation nur nach Rückfrage, ob er gerade spielt. Details im Skill `game-re-unreal`.
 - Ältere Handarbeit (bleibt als Bestand, wird nicht mehr gepflegt): `../research/paklist.txt`, `../research/extract/`, `../research/cfg/`, `../research/json/`.
-- UE4SS experimental (`../tools/UE4SS_v3.0.1-1181-*.zip`, Dev-Variante `zDEV-…`), noch nicht getestet.
+- UE4SS experimental (`../tools/UE4SS_v3.0.1-1181-*.zip`, Dev-Variante `zDEV-…`), läuft auf dem Deck.
 
 ## UE4SS-Regeln (aus den Abstürzen vom 2026-10-24 gelernt)
 
